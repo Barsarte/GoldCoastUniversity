@@ -1,0 +1,217 @@
+
+{% extends "base.html" %}
+{% block title %}Student Registration | GoldCoastUniversity{% endblock %}
+{% block nav_portal %}active{% endblock %}
+
+{% block content %}
+<div class="admission-page">
+
+    <!-- LEFT WELCOME PANEL -->
+    <aside class="admission-aside">
+        <div class="admission-brand">
+            <span class="brand-mark">G</span>
+            <span>GoldCoastUniversity</span>
+        </div>
+
+        <div class="admission-welcome">
+            <span class="welcome-tag">ADMISSIONS PORTAL</span>
+
+            <h1>Your future<br>starts here.</h1>
+
+            <p>
+                Take the next step towards your academic journey.
+                Complete your registration and become part of
+                our growing university community.
+            </p>
+
+            <div class="welcome-divider"></div>
+
+            <div class="welcome-note">
+                <span class="welcome-icon">✦</span>
+                <div>
+                    <strong>One application. New possibilities.</strong>
+                    <small>We're excited to have you here.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="admission-aside-footer">
+            <span>LEARN · GROW · ACHIEVE</span>
+            <span>© GoldCoastUniversity</span>
+        </div>
+    </aside>
+
+    <!-- RIGHT REGISTRATION PANEL -->
+    <main class="admission-main">
+
+        <div class="admission-heading">
+            <div>
+                <span class="form-eyebrow">STUDENT APPLICATION</span>
+                <h2>Student Registration</h2>
+                <p>Complete the information below to register.</p>
+            </div>
+            <span class="application-badge">NEW APPLICATION</span>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="form-message {{ category }}" role="status">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if error %}
+            <p class="form-error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('save_student') }}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div class="admission-section">
+                <div class="admission-section-heading">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Tell us a little about yourself.</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+
+                    <div class="field full">
+    <label>Student Photograph</label>
+
+    <div class="photo-upload">
+        <div class="photo-preview" id="photoPreview">
+            <span>+</span>
+            <small>Photo preview</small>
+        </div>
+
+        <div class="photo-upload-details">
+            <label for="image" class="photo-upload-btn">
+                Choose Photograph
+            </label>
+
+            <input type="file" id="image" name="image"
+                   accept="image/*" required>
+
+            <small class="field-help">
+                JPG, PNG or JPEG. Please upload a clear photograph.
+            </small>
+
+            <p id="photoFileName">No photograph selected</p>
+        </div>
+    </div>
+</div>
+
+                    <div class="field">
+                        <label for="firstname">First Name</label>
+                        <input type="text" id="firstname" name="firstname"
+                               placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="middlename">Middle Name</label>
+                        <input type="text" id="middlename" name="middlename"
+                               placeholder="Enter middle name">
+                    </div>
+
+                    <div class="field">
+                        <label for="lastname">Last Name</label>
+                        <input type="text" id="lastname" name="lastname"
+                               placeholder="Enter last name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Gender</label>
+                        <div class="gender-options">
+                            <label><input type="radio" name="gender"
+                                          value="male" required> Male</label>
+                            <label><input type="radio" name="gender"
+                                          value="female"> Female</label>
+                        </div>
+                    </div>
+
+                    <div class="field full">
+                        <label for="address">Residential Address</label>
+                        <textarea id="address" name="address"
+                                  placeholder="Enter your residential address"
+                                  required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="region">Region</label>
+                        <select id="region" name="region" required>
+                            <option value="" disabled selected>Select Region</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City / Town</label>
+                        <select id="city" name="city" required disabled>
+                            <option value="" disabled selected>Select City / Town</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="nextofkin">Next of Kin</label>
+                        <input type="text" id="nextofkin" name="nextofkin"
+                               placeholder="Enter next of kin's name" required>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="admission-section academic-section">
+                <div class="admission-section-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h3>Academic Information</h3>
+                        <p>Provide your examination details.</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="exam_score">Examination Score</label>
+                    <input type="number" id="exam_score" name="exam_score"
+                           min="0" max="100" placeholder="Enter score (0–100)"
+                           required>
+                    <small class="field-help">Your score must be between 0 and 100.</small>
+                </div>
+            </div>
+
+            <div class="admission-submit">
+                <p>Please review your information before submitting.</p>
+                <button type="submit" class="admission-submit-btn">
+                    Submit Application <span>→</span>
+                </button>
+            </div>
+
+        </form>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/locations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/photo-preview.js') }}"></script>
+{% endblock %}

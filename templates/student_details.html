@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ student.firstname }} {{ student.lastname }} — Details{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="detail-grid">
+
+    <aside class="id-card">
+      {% if student.image %}
+        <img src="{{ url_for('static', filename='uploads/' ~ student.image) }}" alt="Student photo">
+      {% else %}
+        <img src="{{ url_for('static', filename='img/avatar.svg') }}" alt="No photo">
+      {% endif %}
+      <div class="name">{{ student.firstname }} {{ student.middlename }} {{ student.lastname }}</div>
+      <span class="pill {{ student.status }}">{{ student.status }}</span>
+    </aside>
+
+    <div class="detail-body">
+
+      <section class="detail-section">
+        <h3>Personal Information</h3>
+        <div class="detail-rows">
+          <div class="row"><span class="k">Student ID</span><span class="v">{{ student.id }}</span></div>
+          <div class="row"><span class="k">Email</span><span class="v">{{ student.email }}</span></div>
+          <div class="row"><span class="k">Gender</span><span class="v">{{ student.gender }}</span></div>
+          <div class="row"><span class="k">Phone Number</span><span class="v">{{ student.phone }}</span></div>
+          <div class="row"><span class="k">Date of Birth</span><span class="v">{{ student.dob }}</span></div>
+          <div class="row"><span class="k">Address</span><span class="v">{{ student.address }}</span></div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h3>Other Information</h3>
+        <div class="detail-rows">
+          <div class="row"><span class="k">Region</span><span class="v">{{ student.region }}</span></div>
+
+          <div class="row"><span class="k">City</span><span class="v">{{ student.city }}</span></div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h3>Academic Related Information</h3>
+        <div class="detail-rows">
+          <div class="row"><span class="k">Next of Kin</span><span class="v">{{ student.nextofkin }}</span></div>
+          <div class="row"><span class="k">Exam Score</span><span class="v">{{ student.exam_score }}</span></div>
+          <div class="row"><span class="k">Status</span><span class="v" id="current-status">{{ student.status }}</span></div>
+          <div class="row">
+            <span class="k">Change Status</span>
+            <span class="status-change">
+              <select id="status-select"
+                      data-student-id="{{ student.id }}"
+                      data-saved-status="{{ student.status }}"
+                      data-update-url="{{ url_for('update_status') }}">
+                <option value="" disabled selected>Change status</option>
+                <option value="admitted">Admitted</option>
+                <option value="undecided">Undecided</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <span id="status-feedback"></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/status.js') }}"></script>
+{% endblock %}

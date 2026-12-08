@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}GoldCoastUniversity Student Portal{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+
+    <div class="home-hero-content">
+
+        <span class="home-eyebrow">WELCOME TO GOLDCOASTUNIVERSITY</span>
+
+        <h1>
+            Your future begins
+            <span>with an opportunity.</span>
+        </h1>
+
+        <p>
+            Take the first step towards your academic ambitions.
+            Explore your potential, submit your application, and
+            begin your journey with GoldCoastUniversity.
+        </p>
+
+        <div class="home-actions">
+            <a href="{{ url_for('portal') }}" class="btn btn-primary">
+                Apply for Admission <span>→</span>
+            </a>
+
+            <a href="{{ url_for('students') }}" class="home-secondary-link">
+                View Student Records
+            </a>
+        </div>
+
+        <div class="home-trust">
+            <span>✦</span>
+            Learn. Grow. Achieve.
+        </div>
+
+    </div>
+
+    <div class="home-hero-art">
+        <img src="{{ url_for('static', filename='img/student-group.png') }}"
+     alt="Students collaborating on their studies">
+    </div>
+
+</section>
+<section class="home-highlights">
+
+    <div class="highlight-card">
+        <span class="highlight-icon">🎓</span>
+        <h3>Academic Excellence</h3>
+        <p>Build your knowledge and develop skills for the future.</p>
+    </div>
+
+    <div class="highlight-card">
+        <span class="highlight-icon">🌍</span>
+        <h3>A World of Possibilities</h3>
+        <p>Take the next step towards achieving your ambitions.</p>
+    </div>
+
+    <div class="highlight-card">
+        <span class="highlight-icon">🚀</span>
+        <h3>Your Future Starts Here</h3>
+        <p>Begin your university journey with a single application.</p>
+    </div>
+
+</section>
+<section class="home-cta">
+
+    <div>
+        <span>YOUR JOURNEY STARTS HERE</span>
+        <h2>Ready to take the next step?</h2>
+        <p>Start your application today and take the first step towards your future.</p>
+    </div>
+
+    <a href="{{ url_for('portal') }}">
+        Start Your Application →
+    </a>
+
+</section>
+
+{% endblock %}
